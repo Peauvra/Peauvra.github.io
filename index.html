@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050208">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Peauvra">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Peauvra — каталог косметики</title>
+<meta name="description" content="Peauvra — персональный подбор косметики по типу кожи, цели и бюджету. Каталог брендов, цены, работа без интернета.">
+<meta name="robots" content="index, follow">
+<meta name="yandex-verification" content="d60b21842c37afcd" />
+<link rel="canonical" href="https://peauvra.github.io/">
+<meta property="og:title" content="Peauvra — каталог косметики">
+<meta property="og:description" content="Персональный подбор косметики по типу кожи, цели и бюджету.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peauvra.github.io/">
+<style>
+  :root{--bg:#050208;--surface:#140A24;--ink:#F4EDFF;--muted:#A594C9;--accent:#B026FF;--accent-soft:#2B1048;--line:#2E1A4A;--gold:#C4A1FF;--shadow:0 16px 40px rgba(0,0,0,.45);--radius:22px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1200px 600px at 85% -10%,rgba(176,38,255,.24),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(124,58,237,.20),transparent 60%),var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+  button{font-family:inherit;cursor:pointer}
+  img{max-width:100%;display:block}
+  header{background:rgba(8,4,14,.80);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .bar{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.2px}
+  .logo-mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#B026FF,#7C3AED);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;box-shadow:0 6px 18px rgba(176,38,255,.45)}
+  .logo span{color:var(--accent)}
+  .nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .nav-a{background:none;border:1px solid transparent;color:var(--muted);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
+  .nav-a:hover{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.04)}
+  main{max-width:1120px;margin:0 auto;padding:28px 20px 90px}
+  section{display:none}
+  section.active{display:block;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-size:38px;line-height:1.12;letter-spacing:-.5px}
+  h2{font-size:26px}
+  .sub{color:var(--muted);font-size:15px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;transition:transform .08s}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(135deg,#B026FF,#7C3AED);color:#fff}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .btn-block{width:100%}
+  .hero{text-align:center;padding:26px 0 10px}
+  .hero .sub{margin-top:10px}
+  .cat-feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:26px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .cat-card{background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--line);text-align:center;transition:transform .15s,border-color .15s;cursor:pointer}
+  .cat-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .cat-card .ic{height:100px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 50% 30%,rgba(183,156,255,.20),transparent 70%)}
+  .cat-card .ic img{height:90px;width:auto}
+  .cat-card .emoji{position:absolute;top:8px;right:10px;font-size:20px}
+  .cat-card h3{padding:8px 10px 2px;font-size:15px}
+  .cat-card p{padding:0 10px 14px;color:var(--muted);font-size:12px;font-weight:600}
+  .catalog-head{margin-bottom:16px}
+  .chips-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+  .chips-row + .chips-row{margin-top:8px}
+  .subtype-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+  .chip{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:600;font-size:13px;transition:all .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .chip.group{background:rgba(255,255,255,.03);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+  .chip.group.active{background:var(--gold);border-color:var(--gold);color:#1b1230}
+  .quiz{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0 4px;box-shadow:var(--shadow)}
+  .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .quiz-title{font-size:15px;font-weight:800}
+  .quiz-desc{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .quiz-q{font-weight:700;font-size:14px;margin:14px 0 8px}
+  .quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+  .qopt{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:600;font-size:13px;transition:all .12s}
+  .qopt:hover{border-color:var(--accent)}
+  .qopt.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .quiz-reset{background:none;border:none;color:var(--accent);font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer}
+  .quiz-match{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+  .quiz-empty{text-align:center;color:var(--muted);padding:14px}
+  .quiz-step-title{font-weight:800;font-size:16px;margin:2px 0}
+  .quiz-step-hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .quiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+  .quiz-back{background:none;border:none;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer}
+  .quiz-next{background:linear-gradient(135deg,#B026FF,#7C3AED);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px;cursor:pointer}
+  .quiz-next:disabled{opacity:.4;cursor:default}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+  .product{background:var(--surface);border-radius:18px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+  .product:hover{transform:translateY(-3px);border-color:rgba(176,38,255,.60)}
+  .p-img{height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#F6F0FF,#E7D9FF);overflow:hidden}
+  .p-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+  .p-body{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .p-cat{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .p-name{font-size:14px;font-weight:800;line-height:1.25}
+  .p-why{font-size:12px;color:var(--muted);flex:1}
+  .p-vol{font-size:12px;color:var(--gold);font-weight:700}
+  .p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .p-price{font-weight:800;font-size:15px;color:var(--ink)}
+  .p-price small{color:var(--muted);font-weight:600;font-size:12px}
+  .fav{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);border-radius:10px;width:34px;height:34px;font-size:16px}
+  .fav.on{background:var(--accent-soft);border-color:var(--accent)}
+  .empty{text-align:center;color:var(--muted);padding:40px 20px}
+  .empty .big{font-size:44px;margin-bottom:10px}
+  .back-row{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
+  .brand-row{transition:border-color .15s,transform .15s}
+  .brand-row:hover{border-color:var(--accent);transform:translateY(-2px)}
+  @media(max-width:760px){.hero h1{font-size:27px}.bar{padding:9px 12px;gap:8px}.logo{font-size:16px;gap:6px}.logo-mark{width:30px;height:30px;font-size:15px;border-radius:11px}.logo .lbl{font-size:15px;display:inline}.nav{gap:0;flex-wrap:wrap;justify-content:flex-end}.nav-a{font-size:11px;padding:5px 7px;white-space:nowrap}h2{font-size:21px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.p-body{padding:10px}.p-name{font-size:13px}}
+  @media(max-width:380px){.logo .lbl{display:none}.cat-feature{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo"><span class="logo-mark">P</span><span class="lbl">Pea<span>uvra</span></span></div>
+<nav class="nav"><button class="nav-a" data-nav="home">Главная</button><button class="nav-a" data-nav="brands">Бренды</button><button class="nav-a" data-nav="partners">Сотрудничество</button><button class="nav-a" data-nav="fav">Избранное</button></nav></div></header>
+
+<main>
+<section id="home" class="active">
+  <div class="hero">
+    <div class="eyebrow">Персональный каталог косметики</div>
+    <h1>Peauvra — косметика <span style="color:var(--accent)">по категориям</span></h1>
+    <p class="sub">Пройдите быстрый опрос — подберём средства, затем смотрите весь каталог.</p>
+  </div>
+
+  <div class="quiz" id="smartQuiz">
+    <div class="quiz-head">
+      <div class="quiz-title">Подбор за минуту</div>
+      <button class="quiz-reset" id="smartReset">Начать заново</button>
+    </div>
+    <div class="quiz-desc" id="smartDesc">Ответьте на 5 вопросов — подберём подходящие средства.</div>
+    <div class="quiz-step-progress" id="smartProgress" style="display:none;height:6px;background:var(--line);border-radius:3px;margin:6px 0 14px;overflow:hidden"><div id="smartProgressFill" style="height:100%;width:0%;background:var(--accent);border-radius:3px"></div></div>
+    <div id="smartStep"></div>
+    <div class="quiz-match-wrap" id="smartMatch" style="display:none;margin-top:14px"></div>
+    <div class="grid" id="smartGrid" style="display:none;margin-top:14px"></div>
+  </div>
+
+  <div class="catalog-head" style="margin-top:36px">
+    <div class="eyebrow">Каталог по категориям</div>
+    <h2>Выберите раздел</h2>
+  </div>
+  <div class="cat-feature" id="catFeature"></div>
+</section>
+
+<section id="catalog">
+  <div class="catalog-head">
+    <div class="eyebrow" id="catEyebrow">Каталог</div>
+    <h2 id="catTitle">Раздел</h2>
+    <div class="chips-row" id="groupChips"></div>
+    <div class="subtype-chips" id="subtypeChips"></div>
+    <div id="quizBox"></div>
+  </div>
+  <div class="grid" id="catGrid"></div>
+  <div class="back-row"><button class="btn btn-ghost" data-nav="home">← На главную</button></div>
+</section>
+
+<section id="brands">
+  <div class="catalog-head">
+    <div class="eyebrow">Алфавитный каталог</div>
+    <h2>Все бренды</h2>
+    <div class="sub" style="margin-top:10px">Полный список брендов с их товарами.</div>
+    <input id="brandSearch" type="search" placeholder="Поиск бренда…" style="width:100%;max-width:520px;margin-top:18px;padding:14px 18px;border:1px solid var(--line);border-radius:13px;font-size:16px;background:var(--surface);color:var(--ink)">
+    <div class="chips-row" id="brandFind"></div>
+  </div>
+  <div id="brandCatalog"></div>
+  <div id="brandEmpty" class="empty" style="display:none"><div class="big">🔍</div><div class="sub">Нет такой записи</div><p style="margin-top:6px">Попробуйте иначе.</p></div>
+</section>
+
+<section id="partners">
+  <div class="catalog-head">
+    <div class="eyebrow">Сотрудничество</div>
+    <h2>Сотрудничество с Peauvra</h2>
+    <div class="sub" style="margin-top:10px">Предложения о партнёрстве, размещении брендов, рекламе и совместных проектах.</div>
+  </div>
+  <div class="card" style="margin-top:24px;padding:34px;max-width:760px">
+    <div style="font-size:18px;font-weight:800;margin-bottom:10px">Напишите нам</div>
+    <p style="color:var(--muted);font-size:15px;margin-bottom:18px">Для брендов, рекламодателей и вопросов о сотрудничестве.</p>
+    <a href="mailto:Alex49_11@mail.ru" style="display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--accent);text-decoration:none;background:var(--accent-soft);padding:14px 22px;border-radius:13px">✉️ Alex49_11@mail.ru</a>
+  </div>
+</section>
+
+<section id="fav">
+  <div class="eyebrow">Избранное</div><h2>Сохранённые средства</h2>
+  <div class="grid" id="favGrid"></div>
+  <div id="favEmpty" class="empty"><div class="big">💛</div><div class="sub">Пока пусто</div><p style="margin-top:6px">Отметьте сердечком понравившиеся средства.</p><button class="btn btn-primary" style="margin-top:14px" id="toHome">Смотреть каталог</button></div>
+  <div class="back-row"><button class="btn btn-ghost" data-nav="home">← На главную</button></div>
+</section>
+</main>
+<footer>Peauvra · каталог косметики · Open Beauty Facts · цены — Wildberries</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

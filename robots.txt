@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peauvra.github.io/sitemap.xml

@@ -1,0 +1,26 @@
+{
+  "name": "Peauvra — подбор косметики",
+  "short_name": "Peauvra",
+  "description": "Персональный подбор косметики по категориям и вопросам: лицо, волосы, тело, мужской уход.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050208",
+  "theme_color": "#050208",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
